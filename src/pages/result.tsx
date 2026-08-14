@@ -14,14 +14,14 @@ export default function Result() {
   useEffect(() => {
     dispatch(
       updatePageState({
-        navItems: [{ icon: "Home", link: "./" }],
+        navItems: [],
         title: "result",
       })
     );
   }, [dispatch]);
 
   const columnHeader = extract.headers[extract.selectedColumn] ?? "";
-  const preview = extract.extracted.slice(0, 5);
+  const preview = extract.extracted.slice(0, 10);
 
   const copyAll = () => {
     navigator.clipboard.writeText(extract.extracted.join("\n")).then(() => {
